@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{% block content %}
+<form method="POST" class="form-group">
+    {{ form.hidden_tag() }}
+    {{ form.csrf_token() }}
+
+        {{ form.email.label(class="") }}
+        {% if form.email.errors %}
+            {{ form.email(class="") }}
+            {% for error in form.email.errors %}
+                <div class="text-danger"><span>{{ error }}</span></div>
+            {% endfor %}
+        {% else %}
+            {{ form.email(class="") }}
+        {% endif %}
+
+
+
+        {{ form.nume_firma.label(class="") }}
+        {% if form.nume_firma.errors %}
+            {{ form.nume_firma(class="") }}
+            {% for error in form.nume_firma.errors %}
+            <div class="text-danger"><span> {{ error }} </span> </div>
+            {% endfor %}
+        {% else %}
+            {{ form.nume_firma(class="") }}
+        {% endif %}
+
+
+
+        {{ form.oras.label(class="") }}
+        {{ form.oras(class=" ") }}
+
+
+        {{ form.link.label(class="") }}
+        {% if form.link.errors %}
+            {{ form.link(class=" is-invalid") }}
+            {% for error in form.link.errors %}
+            <div class="text-danger"><span>{{ error }}</span></div>
+            {% endfor %}
+        {% else %}
+            {{ form.link(class=" ") }}
+        {% endif %}        
+        <small class="text-muted" id="filtru_value"></small>
+
+        {{ form.password.label(class="form-control-label form-label") }}
+        {% if form.password.errors %}
+            {{ form.password(class=" is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.password.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+        {% else %}
+            {{ form.password(class=" ") }}
+        {% endif %}
+
+        {{ form.submit(class="r-form-but") }}
+</form>
+<div class="text-center border-top pt-3">
+    <small class="text-muted">
+        Already have an Account? <a class="info-link ml-2" href="{{ url_for('login') }}">Sign In</a>
+    </small>
+</div>
+{% endblock content %}

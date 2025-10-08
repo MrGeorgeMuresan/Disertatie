@@ -1,0 +1,196 @@
+{% extends "layout.html" %}
+{% block content %}
+
+  {% if current_user.categories %}
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#formModal">
+        Adauga Categorie
+    </button>
+
+    <!-- POPUP de adaugat Categorii + SubCategorii -->
+    <div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="formModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title mx-auto" id="formModalLabel">Adauga o Categorie</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+
+              <form method="post">
+                {{ form.hidden_tag() }}
+                {{ form.csrf_token() }}
+                <div class="button-container">
+                    {% for field in form %}
+                        {% if field.name in CATEGORII %}
+                            <input type="checkbox" id="{{ field.id }}" name="{{ field.name }}" value="y" {% if field.data %} checked {% endif %}>
+                            <label for="{{ field.id }}" class="btn">{{ field.label.text }}</label>
+                        {% endif %}
+                    {% endfor %}     
+                </div>
+                {{ form.nume_subCategorie.label }} 
+                <!-- {{ form.nume_subCategorie() }} -->
+                {% if form.nume_subCategorie.errors %}
+                  {{ form.nume_subCategorie(class=" is-invalid") }}
+                  {% for error in form.nume_subCategorie.errors %}
+                  <div class="text-danger"><span>{{ error }}</span></div>
+                  {% endfor %}
+                {% else %}
+                    {{ form.nume_subCategorie(class=" ") }}
+                {% endif %}  
+                {{ form.descriere.label }}  {{ form.descriere() }}
+                {{ form.adauga() }}
+              </form>
+            </div>
+          </div>
+        </div>
+    </div>
+
+
+    <!-- LISTA CU SUBCATEGORII/CATEGORII SI RETETE  -->
+    <div class="container mt-4">
+      {% for category in current_user.categories %}
+        {{ category.nume_categorie }}
+        {% for subcategory in category.subcategories %}
+          <div class="mb-3">
+              {{ subcategory.nume_subcategorie }}
+              <button class="btn btn-danger" data-toggle="modal" data-target="#addRetetaModal" name= "{{category.nume_categorie}}" value="{{ subcategory.nume_subcategorie }}" onclick="setActionValue(this.value, this.name)">Adauga Reteta</button>
+          </div>
+          {% for reteta in subcategory.retete %}
+            <p style="display: inline-block;">{{ reteta.nume_preparat }}</p><button class="btn btn-info" data-toggle="modal" data-target="#editRetetaModal">Editeaza</button><br>
+          {% endfor %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+
+
+
+
+    <div class="modal fade" id="editRetetaModal" tabindex="-1" role="dialog" aria-labelledby="editRetetaModal" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title mx-auto" name="" id="">Editeaza reteta</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p>Merge</p>
+            {{ form_EDIT.hidden_tag() }}
+            {{ form_EDIT.csrf_token() }}
+            {{ form_EDIT.nume_preparat }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPUP DE ADAUGAT RETETE  -->
+    <div class="modal fade" id="addRetetaModal" tabindex="-1" role="dialog" aria-labelledby="addRetetaModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title mx-auto" name="titluPopUpForm" id="addRetetaModalLabel">Adauga o Reteta</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <p>Conectat sub Numele: {{ current_user.nume_firma }}</p>
+              <form enctype="multipart/form-data" action="{{ url_for('add_category') }}" method="post" id="retetaMergi">
+                {{ form_RETETA.hidden_tag() }}
+                {{ form_RETETA.csrf_token() }}
+                  <div class="dropzone" id="myAwesomeDropzone" name="mainFileUploader"></div>
+          
+                  {{ form_RETETA.nume_preparat.label(class="") }}
+                  <!-- {{ form_RETETA.nume_preparat }} -->
+                  {% if form_RETETA.nume_preparat.errors %}
+                      {{ form_RETETA.nume_preparat(class=" is-invalid") }}
+                      {% for error in form_RETETA.nume_preparat.errors %}
+                      <div class="text-danger"><span>{{ error }}</span></div>
+                      {% endfor %}
+                  {% else %}
+                      {{ form_RETETA.nume_preparat(class=" ") }}
+                  {% endif %}    
+                  {{ form_RETETA.descriere_produs.label(class="") }}
+                  {{ form_RETETA.descriere_produs }}
+                  
+                  {{ form_RETETA.gramaj.label(class="") }}
+                  {{ form_RETETA.gramaj }}
+                  
+                  {{ form_RETETA.kcal.label(class="") }}
+                  {{ form_RETETA.kcal }}
+          
+                  {{ form_RETETA.pret.label(class="") }}
+                  {{ form_RETETA.pret }}
+                  
+                  {{ form_RETETA.declaratie_nutritionala.label(class="") }}
+                  {{ form_RETETA.declaratie_nutritionala }}
+                  <div class="button-container">
+                      {% for field in form_RETETA %}
+                          {% if field.name in LISTA_ALERGENI %}
+                              <input type="checkbox" id="{{ field.id }}" name="{{ field.name }}" value="y" {% if field.data %} checked {% endif %}>
+                              <label for="{{ field.id }}" class="btn">{{ field.label.text }}</label>
+                          {% endif %}
+                      {% endfor %}     
+                  </div>
+                  <div class="button-container" id="buttonContainer">
+                      {% for field in form_RETETA %}
+                          {% if field.name in LISTA_EXTRA %}
+                              <input type="checkbox" id="{{ field.id }}" name="{{ field.name }}" value="y" {% if field.data %} checked {% endif %}>
+                              <label for="{{ field.id }}" class="btn">{{ field.label.text }}</label>
+                          {% endif %}
+                      {% endfor %}              
+                  </div>
+                  {{ form_RETETA.btnSubmit(class="") }}
+                  {{ form_RETETA.chatgpt(class="") }}
+                  {{ form_RETETA.action_value() }}
+                  {{ form_RETETA.category_name() }}
+              </form>
+            </div>
+          </div>
+        </div>
+    </div>
+
+
+    <!-- IN CAZ CA NU AM VREO CATEGORIE -->
+    {% else %}
+    <p>Nu ai nicio categorie!</p>
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#formModal">
+        Adauga Categorie
+    </button>
+
+    <!-- POPUP SA CREEZ CATEGORIE -->
+    <div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="formModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title mx-auto" id="formModalLabel">Adauga o Categorie</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <form method="post">
+                {{ form.hidden_tag() }}
+                {{ form.csrf_token() }}
+                <div class="button-container">
+                    {% for field in form %}
+                        {% if field.name in CATEGORII %}
+                            <input type="checkbox" id="{{ field.id }}" name="{{ field.name }}" value="y" {% if field.data %} checked {% endif %}>
+                            <label for="{{ field.id }}" class="btn">{{ field.label.text }}</label>
+                        {% endif %}
+                    {% endfor %}     
+                </div>
+                {{ form.nume_subCategorie.label }} {{ form.nume_subCategorie() }}
+                {{ form.descriere.label }}  {{ form.descriere() }}
+                {{ form.adauga() }}
+              </form>
+            </div>
+          </div>
+        </div>
+    </div>
+    {% endif %}
+
+{% endblock content %}

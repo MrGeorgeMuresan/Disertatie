@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block content %}
+    <input type="text" id="search-input" placeholder="Type to search recipes..." autocomplete="off">
+    {% for cat in firma.categories %}
+        {% for sub in cat.subcategories %}
+            <a href="#{{ sub.nume_subcategorie|replace(' ', '-') }}" class="btn btn-secondary" onclick="setShowAll()">{{ sub.nume_subcategorie }} </a>
+        {% endfor %}
+    {% endfor %}
+    {% for category in firma.categories %}
+        <div class="category" name="{{ category.nume_categorie }}">
+            <!-- <h3 class="pt-1">{{ category.nume_categorie }}</h3> -->
+            {% for subcategory in category.subcategories %}
+                <div class="subcategory" name="{{ subcategory.nume_subcategorie|replace(' ', '-') }}">
+                    <h4 id="{{ subcategory.nume_subcategorie|replace(' ', '-') }}">{{ subcategory.nume_subcategorie }}</h4>
+                    {% for retetaN in subcategory.retete %}
+                        <div class="container mt-3 pb-1">
+                            <div class="card border-info pb-3" style="width: 100%;">
+                                <img src="{{ url_for('serve_image', filename=retetaN.nume_fisier) }}" class="card-img-top" alt="Card Image cap">
+                                <div class="card-body">
+                                    <h2 class="card-title">{{ retetaN.nume_preparat }}</h5>
+                                    <p class="card-text">{{ retetaN.descriere_produs }}</p>
+                                    <p class="card-text">{{ retetaN.declaratie_nutritionala }}</p>
+                                    <p class="card-text" style="float: right;">Gramaj: {{ retetaN.gramaj }}</p>
+                                    <p class="card-text" style="float: right;">{{ retetaN.kcal }}/100</p>
+                                    <p class="card-text" style="float: left;">{{ retetaN.pret }} RON</p>
+                                    <p class="card-text col-md-3">{{ retetaN.alergen }} Alergen </p>
+                                    <p class="card-text col-md-3">{{ retetaN.extras }} Extras</p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}>
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+{% endblock content %}

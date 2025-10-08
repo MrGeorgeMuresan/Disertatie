@@ -1,0 +1,143 @@
+/* Basic styles, you would expand upon these and ideally place them in a separate .css file */
+#myAwesomeDropzone {
+  border: 2px dashed #0087F7;
+  margin: auto;
+  height: auto;
+}
+.rosu{
+  color: red;
+}
+
+.button-container input[type="checkbox"] {
+  display: none; /* Hide the default checkbox */
+}
+
+.button-container label {
+  padding: 0.4em 0.6em; /* Adjust padding to make the button smaller */
+  font-size: 0.7em; /* Adjust font size to make text smaller */
+  border: 2px solid #ddd;
+  border-radius: 20px; /* Pill shape */
+  background-color: #f8f8f8;
+  cursor: pointer;
+  margin-right: 0.5em; /* Spacing between buttons */
+  transition: color 0.3s, transform 0.3s; /* Smooth transition for text color and transform */
+  color: #000; /* Default text color */
+  display: inline-block; /* Ensures the label is properly formatted */
+  box-sizing: border-box; /* Ensures padding is included in the total width and height */
+
+}
+
+.button-container input[type="checkbox"]:checked + label {
+  /*background-color: #e9e9e9*;/ /* Color when button is selected */
+  border-color: rgb(241, 145, 145); /* Border color when button is selected */
+  color: rgb(241, 145, 145);
+  border: 3px solid;
+  /*transform: scale(1.15);*/ /* Scale up the label slightly */
+}
+.thick-border{
+  border: 5px solid !important;
+}
+.small-card img {
+  width: 75%; /* Increase image width to cover more of the card */
+  height: 50%; /* Maintain aspect ratio */
+  object-fit: cover; /* Ensures the image covers the area, cropping if necessary */
+}
+.card-img-top {
+  width: 100%; /* Ensure the image covers the full width of the card */
+  max-height: 200px; /* Maximum height for the image */
+  object-fit: cover; /* Cover the dimension without stretching the image */
+}
+.img-fluid {
+  font-weight: bold;
+  font-size: 18px;
+  float: right;
+  width: 70%;
+  min-height: 20%;
+  height: 50%;
+  object-fit: cover; /* Cover the dimension without stretching the image */
+}
+.small-card .card-body {
+  width: 25%; /* Adjust the card body width accordingly */
+}
+.button-container label:hover {
+  color: rgb(241, 145, 145);
+  border-color: rgb(241, 145, 145);
+  /*transform: scale(1.15);*/ /* Scale up the label slightly */
+}
+.button-container input[type="checkbox"] {
+  display: none; /* Hide the default checkbox */
+}
+
+.button-container label {
+  padding: 0.4em 0.6em; /* Adjust padding to make the button smaller */
+  font-size: 0.7em; /* Adjust font size to make text smaller */
+  border: 2px solid #ddd;
+  border-radius: 20px; /* Pill shape */
+  background-color: #f8f8f8;
+  cursor: pointer;
+  margin-right: 0.5em; /* Spacing between buttons */
+  transition: color 0.3s, transform 0.3s; /* Smooth transition for text color and transform */
+  color: #000; /* Default text color */
+  display: inline-block; /* Ensures the label is properly formatted */
+  box-sizing: border-box; /* Ensures padding is included in the total width and height */
+
+}
+
+.button-container input[type="checkbox"]:checked + label {
+  /*background-color: #e9e9e9*;/ /* Color when button is selected */
+  border-color: rgb(241, 145, 145); /* Border color when button is selected */
+  color: rgb(241, 145, 145);
+  border: 3px solid;
+  /*transform: scale(1.15);*/ /* Scale up the label slightly */
+}
+
+.button-container label:hover {
+  color: rgb(241, 145, 145);
+  border-color: rgb(241, 145, 145);
+  /*transform: scale(1.15);*/ /* Scale up the label slightly */
+}
+.menu-item {
+  max-width: 800px;
+  margin: 20px;
+  background-color: #262626; /* Background color for the menu item */
+  color: #fff; /* Text color */
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  padding: 20px;
+}
+*{
+  display: block;
+}
+.menu-item img {
+  border-radius: 5px;
+  margin-right: 20px;
+}
+
+.menu-item-details {
+  flex: 1;
+}
+
+.menu-item-price {
+  font-weight: bold;
+  color: #e2b007; /* Gold color for the price */
+  font-size: 24px;
+}
+
+.menu-item-title {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+  
+
+  /* You can add more styling as needed */
+/*
+body{
+    background-color: black;
+}
+*{
+    color: white;
+}
+*/
